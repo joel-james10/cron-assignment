@@ -1,0 +1,32 @@
+name: Daily Commit
+
+# Run once per day at a specific time
+on:
+  schedule:
+    - cron: '0 0 * * *'  # Runs daily at 12:30 UTC (change to your desired time)
+
+jobs:
+  commit:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v3
+
+      - name: Commit changes with email 23f3001630@ds.study.iitm.ac.in
+        run: |
+          # Create a file or update a timestamp file
+          echo "Last updated at $(date -u)" >> daily_update.txt
+          
+          git config user.name "GitHub Action"
+          git config user.email "23f3001630@ds.study.iitm.ac.in"
+          
+          git add daily_update.txt
+          
+          # Only commit if there are changes
+          if ! git diff --cached --quiet; then
+            git commit -m "Daily update $(date -u)"
+            git push
+          else
+            echo "No changes to commit"
+          fi
